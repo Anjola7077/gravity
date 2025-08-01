@@ -1,0 +1,201 @@
+        body { 
+            height: 100%;
+            margin: 0;
+            background-color: black; 
+             overflow-y: scroll;
+             overflow-x: hidden;
+            font-family: Arial, sans-serif;
+        }
+        #ui {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: white;
+            background-color: black;
+            padding: 15px;
+            border-radius: 8px;
+            z-index: 100;
+            width: 250px;
+            transition: transform 0.3s ease;
+             
+        }
+        .hamburger {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 101;
+            background: rgba(0,0,0,0.7);
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: none;
+        }
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 4px 0;
+            transition: 0.3s;
+        }
+        .slider-container {
+            margin: 10px 0;
+        }
+        #speedDisplay {
+            font-size: 16px;
+            margin: 10px 0;
+            font-weight: bold;
+            color: #00ff00;
+        }
+        button {
+            margin: 5px 0;
+            padding: 5px;
+            width: 100%;
+        }
+        canvas {
+            display: block;
+        }
+
+        :root {
+            --ui-bg-color: rgba(0, 0, 0, 0.7);
+            --ui-text-color: white;
+            --ui-highlight: #00ff00;
+        }
+        .dark-theme {
+            --ui-bg-color: rgba(0, 0, 0, 0.7);
+            --ui-text-color: white;
+            --ui-highlight: #00ff00;
+        }
+        .light-theme {
+            --ui-bg-color: rgba(255, 255, 255, 0.7);
+            --ui-text-color: black;
+            --ui-highlight: #008800;
+        }
+        #ui, .hamburger {
+            background: var(--ui-bg-color);
+            color: var(--ui-text-color);
+        }
+        #speedDisplay {
+            color: var(--ui-highlight);
+        }
+        .hamburger span {
+            background: var(--ui-text-color);
+        }
+        .theme-toggle {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 10px;
+            background: var(--ui-bg-color);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            z-index: 101;
+        }
+        .theme-icon {
+            width: 20px;
+            height: 20px;
+            fill: var(--ui-text-color);
+        }
+        #statsPanel {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--ui-bg-color);
+            color: var(--ui-text-color);
+            padding: 15px;
+            border-radius: 8px;
+            width: 200px;
+            z-index: 99;
+        }
+        #statsPanel h3 {
+            margin-top: 0;
+            text-align: center;
+        }
+        .preset-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+            margin-top: 10px;
+        }
+        .preset-buttons button {
+            width: 100%;
+            padding: 5px;
+        }
+        .customization-section {
+            margin-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 10px;
+        }
+        .customization-section h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        .color-picker {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+        .color-picker label {
+            flex: 1;
+        }
+        .color-picker input {
+            width: 50px;
+            height: 30px;
+            border: none;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            #ui {
+                transform: translateX(-110%);
+                top: 60px;
+                left: 10px;
+                max-height: calc(100vh - 80px); 
+        overflow-y: auto; 
+            }
+            #ui.active {
+                transform: translateX(0);
+            }
+            .hamburger {
+                display: block;
+            }
+            #statsPanel {
+                top: 60px;
+                right: 10px;
+            }
+        }
+       .resetBtn{
+    position: fixed;
+    bottom: 15px;      /* close to the bottom edge */
+    right: 10px;        /* close to the left edge */
+    background-color:white;
+    color: black;
+    width:40%;
+    height:70px;
+        border: 2px solid black;
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    z-index: 102;
+    transition: all 0.3s ease-in-out;
+}
+
+.resetBtn:hover{
+    background-color:black;
+    color: white;
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .resetBtn{
+        bottom: 15px;
+        left: 15px;
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+}
