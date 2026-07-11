@@ -446,4 +446,4 @@
                     activeFlight = false; // Stop timer when it settles
                 }
             }
-                             }
+                    }
