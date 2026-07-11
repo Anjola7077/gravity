@@ -1,92 +1,118 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Advanced Gravity Simulator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tactile Gravity Simulator</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="icon.png">
 </head>
 <body>
-    <button class="hamburger" id="menuToggle">
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
-    <div id="ui">
-        <div class="slider-container">
-            <label>Sphere Mass: <span id="massValue">100</span> kg</label>
-            <input type="range" id="mass" min="1" max="1000" value="100">
+
+    <div id="canvas-container"></div>
+
+    <!-- Top LCD HUD -->
+    <div id="top-hud" class="panel">
+        <div class="hud-stat">
+            <span class="hud-label">Velocity</span>
+            <div class="lcd-screen hud-value-container"><span class="hud-value" id="val-speed">0.0</span> <span class="hud-unit">KPH</span></div>
         </div>
-        <div class="slider-container">
-            <label>Gravity: <span id="gravityValue">9.8</span> m/s²</label>
-            <input type="range" id="gravity" min="0" max="50" value="9.8">
+        <div class="hud-stat">
+            <span class="hud-label">Altitude</span>
+            <div class="lcd-screen hud-value-container"><span class="hud-value" id="val-alt">0.0</span> <span class="hud-unit">M</span></div>
         </div>
-        <div class="slider-container">
-            <label>Friction: <span id="frictionValue">0.3</span></label>
-            <input type="range" id="friction" min="0" max="1" step="0.01" value="0.3">
+        <div class="hud-stat">
+            <span class="hud-label">Distance</span>
+            <div class="lcd-screen hud-value-container"><span class="hud-value" id="val-dist">0.0</span> <span class="hud-unit">M</span></div>
         </div>
-        <div class="slider-container">
-            <label>Bounciness: <span id="restitutionValue">0.6</span></label>
-            <input type="range" id="restitution" min="0" max="1" step="0.01" value="0.6">
+        <div class="hud-stat">
+            <span class="hud-label">Flight Time</span>
+            <div class="lcd-screen hud-value-container"><span class="hud-value" id="val-time">0.0</span> <span class="hud-unit">S</span></div>
         </div>
-        <div class="slider-container">
-            <label>Air Resistance: <span id="airResistanceValue">0.1</span></label>
-            <input type="range" id="airResistance" min="0" max="1" step="0.01" value="0.1">
-        </div>
-        <div id="speedDisplay">Speed: 0 km/h</div>
-        
-        <button id="orbitView">Orbit View</button>
-        <button id="topView">Top-Down View</button>
-        <button id="throwMode">Throw Mode</button>
-        <button id="slowMotionBtn">Slow Motion</button>
-        <button id="screenshotBtn">Take Screenshot</button>
-        
-        <div class="preset-buttons">
-            <button id="earthPreset">Earth</button>
-            <button id="moonPreset">Moon</button>
-            <button id="jupiterPreset">Jupiter</button>
-            <button id="zeroGPreset">Zero-G</button>
-        </div>
-        
-        <div class="customization-section">
-            <h3>Sphere Appearance</h3>
-            <div class="slider-container">
-                <label>Metalness: <span id="metalnessValue">0.3</span></label>
-                <input type="range" id="metalness" min="0" max="1" step="0.01" value="0.3">
-            </div>
-            <div class="slider-container">
-                <label>Roughness: <span id="roughnessValue">0.4</span></label>
-                <input type="range" id="roughness" min="0" max="1" step="0.01" value="0.4">
-            </div>
-            <div class="color-picker">
-                <label>Color:</label>
-                <input type="color" id="sphereColor" value="#ff0000">
-            </div>
-        </div>
-    </div>
-    <button class="resetBtn">Reset Sphere</button>
-    <div id="statsPanel">
-        <h3>Statistics</h3>
-        <div>Max Height: <span id="maxHeight">0</span> m</div>
-        <div>Distance: <span id="distance">0</span> m</div>
-        <div>Max Speed: <span id="maxSpeed">0</span> km/h</div>
-        <div>Time: <span id="simTime">0</span> s</div>
     </div>
 
-    <button class="theme-toggle" id="themeToggle">
-        <svg class="theme-icon sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-            <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1z"/>
-        </svg>
-        <svg class="theme-icon moon-icon" style="display:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-            <path d="M9.37 5.51c-.18.64-.27 1.31-.27 1.99 0 4.08 3.32 7.4 7.4 7.4.68 0 1.35-.09 1.99-.27C17.45 17.19 14.93 19 12 19c-3.87 0-7-3.13-7-7 0-2.93 1.81-5.45 4.37-6.49zM12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/>
-        </svg>
+    <!-- Mobile Toggle -->
+    <button id="mobile-toggle" class="btn-physical">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
     </button>
+
+    <!-- Side Control Panel -->
+    <div id="controls-panel" class="panel ui-element">
+        
+        <div class="section-header">Environment Profiles</div>
+        <div class="preset-grid">
+            <button class="btn-physical preset-btn active-toggle" data-preset="earth">Earth</button>
+            <button class="btn-physical preset-btn" data-preset="moon">Moon</button>
+            <button class="btn-physical preset-btn" data-preset="jupiter">Jupiter</button>
+            <button class="btn-physical preset-btn" data-preset="zerog">Zero-G</button>
+        </div>
+
+        <div class="section-header">Physics Engine</div>
+        
+        <div class="slider-group">
+            <div class="slider-header"><span>Gravity Field</span><span class="slider-val" id="lbl-grav">9.8</span></div>
+            <input type="range" id="sl-grav" min="0" max="30" step="0.1" value="9.8">
+        </div>
+        <div class="slider-group">
+            <div class="slider-header"><span>Object Mass (kg)</span><span class="slider-val" id="lbl-mass">50</span></div>
+            <input type="range" id="sl-mass" min="1" max="500" step="1" value="50">
+        </div>
+        <div class="slider-group">
+            <div class="slider-header"><span>Restitution (Bounce)</span><span class="slider-val" id="lbl-rest">0.75</span></div>
+            <input type="range" id="sl-rest" min="0" max="1.5" step="0.05" value="0.75">
+        </div>
+        <div class="slider-group">
+            <div class="slider-header"><span>Surface Friction</span><span class="slider-val" id="lbl-fric">0.30</span></div>
+            <input type="range" id="sl-fric" min="0" max="1" step="0.05" value="0.30">
+        </div>
+        <div class="slider-group">
+            <div class="slider-header"><span>Atmospheric Drag</span><span class="slider-val" id="lbl-drag">0.05</span></div>
+            <input type="range" id="sl-drag" min="0" max="1" step="0.01" value="0.05">
+        </div>
+
+        <div class="section-header">Sphere Appearance</div>
+        <div class="color-picker-wrap">
+            <span style="font-size: 11px; font-weight: 600; color: #9aa1ab;">Surface Color</span>
+            <input type="color" id="color-sphere" value="#ff4444">
+        </div>
+        <div class="slider-group">
+            <div class="slider-header"><span>Metalness</span><span class="slider-val" id="lbl-metal">0.6</span></div>
+            <input type="range" id="sl-metal" min="0" max="1" step="0.05" value="0.6">
+        </div>
+        <div class="slider-group">
+            <div class="slider-header"><span>Roughness</span><span class="slider-val" id="lbl-rough">0.2</span></div>
+            <input type="range" id="sl-rough" min="0" max="1" step="0.05" value="0.2">
+        </div>
+    </div>
+
+    <!-- Bottom Actions -->
+    <div id="action-bar">
+        <button id="btn-drop" class="btn-physical action-btn" title="Reset and Drop">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            Drop
+        </button>
+        <button id="btn-launch" class="btn-physical action-btn" title="Launch Sphere Horizontally">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            Launch
+        </button>
+        <button id="btn-cam" class="btn-physical action-btn" title="Toggle Tracking Camera">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15.6 11.6L22 7v10l-6.4-4.6v-1.8z"></path><rect x="2" y="5" width="14" height="14" rx="2" ry="2"></rect></svg>
+            Track
+        </button>
+        <button id="btn-pause" class="btn-physical action-btn" title="Play/Pause">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="icon-pause"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+            Pause
+        </button>
+    </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/controls/OrbitControls.js"></script>
 
-    <script src="script.js"></script>
+    <script src="script.js">
+     
+    </script>
 </body>
 </html>
+
+
